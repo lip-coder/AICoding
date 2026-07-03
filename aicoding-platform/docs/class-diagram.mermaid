@@ -1,0 +1,103 @@
+classDiagram
+    class LLMConfig {
+        +string id
+        +string name
+        +string baseUrl
+        +string apiKey
+        +boolean isActive
+    }
+
+    class ChatMessage {
+        +string id
+        +string role
+        +string content
+        +string timestamp
+    }
+
+    class ChatSession {
+        +string sessionId
+        +ChatMessage[] messages
+        +number updatedAt
+    }
+
+    class Project {
+        +string id
+        +string name
+        +string[] techStack
+        +string lastModified
+        +string description
+    }
+
+    class LLMState {
+        +LLMConfig[] configs
+        +string | null activeId
+    }
+
+    class LLMContextValue {
+        +LLMState state
+        +LLMConfig | null activeConfig
+        +boolean hasConfig
+        +addConfig(config) void
+        +deleteConfig(id) void
+        +setActive(id) void
+        +setConfigs(configs) void
+    }
+
+    class LLMProvider {
+        -LLMState state
+        +LLMContextValue value
+    }
+
+    class AIChat {
+        -ChatMessage[] messages
+        -string input
+        +LLMConfig selectedModel
+        +sendMessage(content, modelId) void
+    }
+
+    class ModelSelector {
+        +LLMConfig activeConfig
+        +LLMConfig[] configs
+        +onSelect(id) void
+        +onConfigClick() void
+    }
+
+    class ProjectSidebar {
+        -boolean collapsed
+        -Project[] projects
+        +onToggle() void
+        +onSelectProject(id) void
+        +onNewProject() void
+    }
+
+    class OnboardingGuide {
+        +onGoToSettings() void
+    }
+
+    class DashboardPage {
+        -boolean sidebarCollapsed
+        +LLMContextValue llmContext
+        +handleSend() void
+        +handleToggleSidebar() void
+    }
+
+    class SettingsPage {
+        +LLMContextValue llmContext
+        +handleAddConfig() void
+        +handleDeleteConfig() void
+        +handleSetActive() void
+    }
+
+    LLMContextValue --> LLMState
+    LLMState --> LLMConfig
+    ChatSession --> ChatMessage
+    LLMProvider --> LLMContextValue
+    DashboardPage --> AIChat
+    DashboardPage --> ModelSelector
+    DashboardPage --> ProjectSidebar
+    DashboardPage --> OnboardingGuide
+    DashboardPage --> LLMContextValue
+    SettingsPage --> LLMContextValue
+    AIChat --> ChatMessage
+    ModelSelector --> LLMConfig
+    ProjectSidebar --> Project

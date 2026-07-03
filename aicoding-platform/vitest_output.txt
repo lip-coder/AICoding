@@ -1,0 +1,88 @@
+[2m10:53:24[22m [33m[1m[vite][22m[39m [33mwarning: `esbuild` option was specified by "vite:react-babel" plugin. This option is deprecated, please use `oxc` instead.[39m
+[2m10:53:24[22m [33m[1m[vite][22m[39m [33mwarning: `optimizeDeps.esbuildOptions` option was specified by "vite:react-babel" plugin. This option is deprecated, please use `optimizeDeps.rolldownOptions` instead.[39m
+[33mBoth esbuild and oxc options were set. oxc options will be used and esbuild options will be ignored.[39m The following esbuild options were set: `{ jsx: 'automatic', jsxImportSource: undefined }`
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.9 [39m[90mD:/AIcoding/aicoding-platform[39m
+
+ [32m✓[39m src/types/__tests__/types.test.ts[2m > [22mType Contracts[2m > [22mLLMConfig 必须包含 id, name, baseUrl, apiKey, isActive[32m 7[2mms[22m[39m
+ [32m✓[39m src/types/__tests__/types.test.ts[2m > [22mType Contracts[2m > [22mChatMessage 必须包含 id, role, content, timestamp[32m 4[2mms[22m[39m
+ [32m✓[39m src/types/__tests__/types.test.ts[2m > [22mType Contracts[2m > [22mProject 必须包含 id, name, techStack, lastModified, description[32m 1[2mms[22m[39m
+ [32m✓[39m src/types/__tests__/types.test.ts[2m > [22mType Contracts[2m > [22mChatSession 必须包含 sessionId, messages, updatedAt[32m 1[2mms[22m[39m
+ [32m✓[39m src/types/__tests__/types.test.ts[2m > [22mType Contracts[2m > [22mLLMState 必须包含 configs 数组和 activeId[32m 1[2mms[22m[39m
+ [32m✓[39m src/types/__tests__/types.test.ts[2m > [22mType Contracts[2m > [22mLLMContextValue 必须包含所有约定的方法和属性[32m 2[2mms[22m[39m
+ [32m✓[39m src/types/__tests__/types.test.ts[2m > [22mType Contracts[2m > [22maddConfig 参数不应要求 id 和 isActive[32m 1[2mms[22m[39m
+ [32m✓[39m src/hooks/__tests__/useLocalStorage.test.ts[2m > [22museLocalStorage[2m > [22m应返回初始值当 localStorage 为空[32m 30[2mms[22m[39m
+ [32m✓[39m src/hooks/__tests__/useLocalStorage.test.ts[2m > [22museLocalStorage[2m > [22m应从 localStorage 读取已存值[32m 6[2mms[22m[39m
+ [32m✓[39m src/hooks/__tests__/useLocalStorage.test.ts[2m > [22museLocalStorage[2m > [22m应通过 setter 更新值并持久化[32m 7[2mms[22m[39m
+ [32m✓[39m src/hooks/__tests__/useLocalStorage.test.ts[2m > [22museLocalStorage[2m > [22m应支持函数式更新[32m 6[2mms[22m[39m
+ [32m✓[39m src/hooks/__tests__/useLocalStorage.test.ts[2m > [22museLocalStorage[2m > [22m应处理复杂对象类型[32m 6[2mms[22m[39m
+ [32m✓[39m src/hooks/__tests__/useLocalStorage.test.ts[2m > [22museLocalStorage[2m > [22mlocalStorage 解析失败时应回退到初始值[32m 3[2mms[22m[39m
+ [32m✓[39m src/hooks/__tests__/useLocalStorage.test.ts[2m > [22museLocalStorage[2m > [22m应支持 boolean 类型[32m 4[2mms[22m[39m
+ [32m✓[39m src/contexts/__tests__/LLMContext.test.tsx[2m > [22mLLMContext - Reducer[2m > [22mSET_CONFIGS: 应设置配置列表并激活第一个 isActive 配置[32m 85[2mms[22m[39m
+Error: useLLMContext must be used within an <LLMProvider>
+    at useLLMContext (D:/AIcoding/aicoding-platform/src/contexts/LLMContext.tsx:150:11)
+    at BadComponent (D:/AIcoding/aicoding-platform/src/contexts/__tests__/LLMContext.test.tsx:356:7)
+    at renderWithHooks (D:\AIcoding\aicoding-platform\node_modules\react-dom\cjs\react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (D:\AIcoding\aicoding-platform\node_modules\react-dom\cjs\react-dom.development.js:20103:13)
+    at beginWork (D:\AIcoding\aicoding-platform\node_modules\react-dom\cjs\react-dom.development.js:21626:16)
+    at HTMLUnknownElement.callCallback (D:\AIcoding\aicoding-platform\node_modules\react-dom\cjs\react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (D:\AIcoding\aicoding-platform\node_modules\jsdom\lib\generated\idl\EventListener.js:26:30)
+    at innerInvokeEventListeners (D:\AIcoding\aicoding-platform\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:360:16)
+    at invokeEventListeners (D:\AIcoding\aicoding-platform\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (D:\AIcoding\aicoding-platform\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:243:9)
+Error: useLLMContext must be used within an <LLMProvider>
+    at useLLMContext (D:/AIcoding/aicoding-platform/src/contexts/LLMContext.tsx:150:11)
+    at BadComponent (D:/AIcoding/aicoding-platform/src/contexts/__tests__/LLMContext.test.tsx:356:7)
+    at renderWithHooks (D:\AIcoding\aicoding-platform\node_modules\react-dom\cjs\react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (D:\AIcoding\aicoding-platform\node_modules\react-dom\cjs\react-dom.development.js:20103:13)
+    at beginWork (D:\AIcoding\aicoding-platform\node_modules\react-dom\cjs\react-dom.development.js:21626:16)
+    at HTMLUnknownElement.callCallback (D:\AIcoding\aicoding-platform\node_modules\react-dom\cjs\react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (D:\AIcoding\aicoding-platform\node_modules\jsdom\lib\generated\idl\EventListener.js:26:30)
+    at innerInvokeEventListeners (D:\AIcoding\aicoding-platform\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:360:16)
+    at invokeEventListeners (D:\AIcoding\aicoding-platform\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (D:\AIcoding\aicoding-platform\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:243:9)
+ [32m✓[39m src/contexts/__tests__/LLMContext.test.tsx[2m > [22mLLMContext - Reducer[2m > [22mSET_CONFIGS: 空列表时 activeId 应为 null[32m 13[2mms[22m[39m
+ [32m✓[39m src/contexts/__tests__/LLMContext.test.tsx[2m > [22mLLMContext - Reducer[2m > [22mSWITCH_MODEL: 应切换激活模型并同步 isActive 标记[32m 15[2mms[22m[39m
+ [32m✓[39m src/contexts/__tests__/LLMContext.test.tsx[2m > [22mLLMContext - Reducer[2m > [22mADD_CONFIG: 空列表时首个配置应自动激活[32m 10[2mms[22m[39m
+ [32m✓[39m src/contexts/__tests__/LLMContext.test.tsx[2m > [22mLLMContext - Reducer[2m > [22mADD_CONFIG: 已有配置时新配置不应自动激活[32m 10[2mms[22m[39m
+ [32m✓[39m src/contexts/__tests__/LLMContext.test.tsx[2m > [22mLLMContext - Reducer[2m > [22mDELETE_CONFIG: 删除非激活配置应保留当前激活[32m 11[2mms[22m[39m
+ [32m✓[39m src/contexts/__tests__/LLMContext.test.tsx[2m > [22mLLMContext - Reducer[2m > [22mDELETE_CONFIG: 删除激活配置后，新激活配置的 isActive 应同步为 true（当前 BUG）[32m 11[2mms[22m[39m
+ [32m✓[39m src/contexts/__tests__/LLMContext.test.tsx[2m > [22mLLMContext - Reducer[2m > [22mDELETE_CONFIG: 删除唯一配置后 activeId 应为 null[32m 8[2mms[22m[39m
+ [32m✓[39m src/contexts/__tests__/LLMContext.test.tsx[2m > [22mLLMContext - Provider & localStorage sync[2m > [22m应在 state.configs 变更时自动写入 localStorage[32m 7[2mms[22m[39m
+ [32m✓[39m src/contexts/__tests__/LLMContext.test.tsx[2m > [22mLLMContext - Provider & localStorage sync[2m > [22m应从 localStorage 恢复初始状态[32m 4[2mms[22m[39m
+ [32m✓[39m src/contexts/__tests__/LLMContext.test.tsx[2m > [22mLLMContext - Provider & localStorage sync[2m > [22mlocalStorage 解析失败时应回退到空状态[32m 5[2mms[22m[39m
+ [32m✓[39m src/contexts/__tests__/LLMContext.test.tsx[2m > [22mLLMContext - useLLMContext safety[2m > [22m在 Provider 外调用应抛出明确错误[32m 23[2mms[22m[39m
+ [32m✓[39m src/contexts/__tests__/LLMContext.test.tsx[2m > [22mLLMContext - Derived values[2m > [22mhasConfig: 无配置时应为 false[32m 4[2mms[22m[39m
+ [32m✓[39m src/contexts/__tests__/LLMContext.test.tsx[2m > [22mLLMContext - Derived values[2m > [22mactiveConfig: 无配置时应为 null[32m 4[2mms[22m[39m
+ [32m✓[39m src/contexts/__tests__/LLMContext.test.tsx[2m > [22mLLMContext - Derived values[2m > [22mactiveConfig: 应返回当前激活配置的完整对象[32m 4[2mms[22m[39m
+[90mstderr[2m | src/components/ModelSelector/__tests__/ModelSelector.test.tsx[2m > [22m[2mModelSelector[2m > [22m[2m无配置时应显示"请配置模型"
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ [32m✓[39m src/components/ModelSelector/__tests__/ModelSelector.test.tsx[2m > [22mModelSelector[2m > [22m无配置时应显示"请配置模型"[32m 222[2mms[22m[39m
+ [32m✓[39m src/components/ModelSelector/__tests__/ModelSelector.test.tsx[2m > [22mModelSelector[2m > [22m有配置时应显示激活模型名称[32m 41[2mms[22m[39m
+ [32m✓[39m src/components/ProjectSidebar/__tests__/ProjectSidebar.test.tsx[2m > [22mProjectSidebar[2m > [22m展开态应显示项目列表[33m 338[2mms[22m[39m
+ [32m✓[39m src/components/OnboardingGuide/__tests__/OnboardingGuide.test.tsx[2m > [22mOnboardingGuide[2m > [22m应显示引导标题和描述[33m 343[2mms[22m[39m
+ [32m✓[39m src/components/AIChat/__tests__/AIChat.test.tsx[2m > [22mAIChat[2m > [22m无消息时应显示引导文案[33m 529[2mms[22m[39m
+ [32m✓[39m src/components/ModelSelector/__tests__/ModelSelector.test.tsx[2m > [22mModelSelector[2m > [22m点击按钮应展开下拉菜单[33m 427[2mms[22m[39m
+ [32m✓[39m src/components/ModelSelector/__tests__/ModelSelector.test.tsx[2m > [22mModelSelector[2m > [22m无配置时点击应跳转设置页（navigate 到 /settings）[32m 60[2mms[22m[39m
+ [32m✓[39m src/components/OnboardingGuide/__tests__/OnboardingGuide.test.tsx[2m > [22mOnboardingGuide[2m > [22m应渲染配置按钮[32m 281[2mms[22m[39m
+ [32m✓[39m src/components/AIChat/__tests__/AIChat.test.tsx[2m > [22mAIChat[2m > [22m应渲染用户消息和 AI 回复[32m 98[2mms[22m[39m
+ [32m✓[39m src/components/OnboardingGuide/__tests__/OnboardingGuide.test.tsx[2m > [22mOnboardingGuide[2m > [22m点击按钮应调用 onGoToSettings 回调[32m 145[2mms[22m[39m
+ [32m✓[39m src/components/ProjectSidebar/__tests__/ProjectSidebar.test.tsx[2m > [22mProjectSidebar[2m > [22m折叠态应隐藏项目名称，仅显示首字母 Chip[32m 165[2mms[22m[39m
+ [32m✓[39m src/components/ProjectSidebar/__tests__/ProjectSidebar.test.tsx[2m > [22mProjectSidebar[2m > [22m无项目时应显示空状态[32m 26[2mms[22m[39m
+ [32m✓[39m src/components/ProjectSidebar/__tests__/ProjectSidebar.test.tsx[2m > [22mProjectSidebar[2m > [22m点击折叠按钮应调用 onToggle[33m 385[2mms[22m[39m
+ [32m✓[39m src/components/ProjectSidebar/__tests__/ProjectSidebar.test.tsx[2m > [22mProjectSidebar[2m > [22m点击项目应调用 onSelectProject[32m 77[2mms[22m[39m
+ [32m✓[39m src/components/ProjectSidebar/__tests__/ProjectSidebar.test.tsx[2m > [22mProjectSidebar[2m > [22m点击新建按钮应调用 onNewProject[32m 58[2mms[22m[39m
+ [32m✓[39m src/components/AIChat/__tests__/AIChat.test.tsx[2m > [22mAIChat[2m > [22m点击发送按钮应调用 onSend 并清空输入[33m 662[2mms[22m[39m
+ [32m✓[39m src/components/AIChat/__tests__/AIChat.test.tsx[2m > [22mAIChat[2m > [22m按 Enter 键应发送消息[33m 339[2mms[22m[39m
+ [32m✓[39m src/components/AIChat/__tests__/AIChat.test.tsx[2m > [22mAIChat[2m > [22m空消息不应触发发送[32m 140[2mms[22m[39m
+ [32m✓[39m src/components/AIChat/__tests__/AIChat.test.tsx[2m > [22mAIChat[2m > [22m应使用自定义 placeholder[32m 25[2mms[22m[39m
+ [32m✓[39m src/components/AIChat/__tests__/AIChat.test.tsx[2m > [22mAIChat[2m > [22m无 placeholder 时应使用默认值[32m 23[2mms[22m[39m
+ [32m✓[39m src/components/AIChat/__tests__/AIChat.test.tsx[2m > [22mAIChat[2m > [22mselectedModel 为 null 时应正常渲染[32m 27[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[32m50 passed[39m[22m[90m (50)[39m
+[2m   Start at [22m 10:53:25
+[2m   Duration [22m 27.81s[2m (transform 804ms, setup 1.76s, import 92.37s, tests 4.76s, environment 16.60s)[22m
+

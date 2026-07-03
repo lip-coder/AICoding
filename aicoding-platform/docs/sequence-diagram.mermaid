@@ -1,0 +1,72 @@
+sequenceDiagram
+    participant main as main.tsx
+    participant App as App.tsx
+    participant LP as LLMProvider
+    participant LS as localStorage
+    participant DP as DashboardPage
+    participant MS as ModelSelector
+    participant AC as AIChat
+    participant PS as ProjectSidebar
+    participant SP as SettingsPage
+
+    Note over main,SP: === 初始化流程 ===
+
+    main->>App: 渲染 <App />
+    App->>LP: useLocalStorage('llm-configs', defaults)
+    LP->>LS: getItem('llm-configs')
+    LS-->>LP: configs JSON | null
+    LP->>LP: 初始化 state: {configs, activeId}
+    LP-->>App: Provider value ready
+    App->>DP: React Router → route "/" → <DashboardPage />
+    DP->>LP: useLLMContext()
+    LP-->>DP: {activeConfig, hasConfig, setActive, ...}
+
+    Note over main,SP: === 模型切换流程 ===
+
+    MS->>MS: 用户点击下拉按钮
+    MS->>LP: 读取 configs 列表
+    LP-->>MS: configs[]
+    MS->>MS: 渲染下拉菜单项
+    MS->>MS: 用户点击 "DeepSeek V3"
+    MS->>LP: setActive('config-id-2')
+    LP->>LP: 更新 state: activeId = 'config-id-2'
+    LP->>LS: setItem('llm-configs', newConfigs)
+    LP-->>DP: Context 变更 → 重渲染
+    DP->>MS: activeConfig 更新为 DeepSeek V3
+    MS->>MS: 按钮文字更新
+
+    Note over main,SP: === 发送消息流程 ===
+
+    AC->>AC: 用户输入消息，按 Enter
+    AC->>DP: onSend(content, activeConfig.id)
+    DP->>DP: 构造 userMessage
+    DP->>DP: 追加到 messages[]
+    DP->>AC: setMessages(updated)
+    DP->>LS: setItem('chat-home', session)
+    Note over DP: 异步调用 AI API (future)
+    DP->>DP: 构造 assistantMessage (mock/simulated)
+    DP->>DP: 追加到 messages[]
+    DP->>LS: setItem('chat-home', session)
+    DP->>AC: setMessages(updated)
+
+    Note over main,SP: === 侧边栏折叠流程 ===
+
+    PS->>PS: 用户点击折叠/展开按钮
+    PS->>DP: onToggleSidebar()
+    DP->>DP: setSidebarCollapsed(prev => !prev)
+    DP->>LS: setItem('sidebar-collapsed', newValue)
+    DP->>DP: 布局切换：260px ↔ 48px
+    AC->>AC: 消息区宽度自适应
+
+    Note over main,SP: === 配置模型 → 首页联动 ===
+
+    SP->>SP: 用户添加新模型并激活
+    SP->>LP: addConfig({name, baseUrl, apiKey})
+    LP->>LP: 更新 state.configs，设置 activeId
+    LP->>LS: setItem('llm-configs', newConfigs)
+    SP->>SP: 用户点击返回
+    SP->>SP: navigate('/')
+    Note over DP: DashboardPage 挂载
+    DP->>LP: useLLMContext()
+    LP-->>DP: activeConfig !== null, hasConfig = true
+    DP->>DP: 条件渲染：隐藏 OnboardingGuide，显示 AIChat
